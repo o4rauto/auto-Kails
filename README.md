@@ -2,18 +2,24 @@
 
 Instala ferramentas do Kali Linux no Tails OS com **uma linha**.
 
+## Pré-requisito: senha de administrador
+
+No Tails Greeter (tela de boas-vindas ao iniciar o Tails), clique em
+**"+"** → **Senha de administração** e defina uma senha. Sem isso o
+`sudo` não funciona.
+
 ## Uso
 
 Abra um terminal no Tails e execute:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/o4rauto/auto-Kails/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/o4rauto/auto-Kails/main/install.sh -o /tmp/kails.sh && sudo bash /tmp/kails.sh
 ```
 
-Por padrão instala o pacote `kali-tools-top10`. Para escolher outro conjunto:
+Para escolher um conjunto de ferramentas diferente do padrão (`kali-tools-top10`):
 
 ```bash
-KALI_TOOLS="kali-tools-passwords kali-tools-wireless" curl -fsSL https://raw.githubusercontent.com/o4rauto/auto-Kails/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/o4rauto/auto-Kails/main/install.sh -o /tmp/kails.sh && KALI_TOOLS="kali-tools-wireless" sudo -E bash /tmp/kails.sh
 ```
 
 ## Pacotes disponíveis (exemplos)
@@ -26,6 +32,12 @@ KALI_TOOLS="kali-tools-passwords kali-tools-wireless" curl -fsSL https://raw.git
 | `kali-tools-web`            | Web pentest (burpsuite, nikto…)       |
 | `kali-tools-exploitation`   | Exploração (metasploit-framework…)    |
 | `kali-linux-default`        | Instalação completa padrão do Kali    |
+
+## Por que não `curl ... | sudo bash`?
+
+O Tails bloqueia `sudo bash` quando o stdin não é um terminal (como
+acontece quando se usa pipe). Salvar o arquivo em `/tmp` primeiro e
+depois executar com `sudo bash /tmp/kails.sh` contorna essa restrição.
 
 ## Notas
 
